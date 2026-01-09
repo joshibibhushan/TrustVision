@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustVision - AI Vision Model Evaluation Study</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TrustVision Study</h1>
+            <p class="subtitle">Evaluating Trust in AI Vision Models</p>
+        </header>
+
+        <div id="start-screen" class="screen active">
+            <div class="welcome">
+                <h2>Welcome to the TrustVision Study</h2>
+                <p>This study evaluates how different information presentations affect trust in AI vision models.</p>
+                <button id="start-btn" class="btn btn-primary">Start Study</button>
+            </div>
+        </div>
+
+        <div id="study-screen" class="screen">
+            <div class="study-header">
+                <div class="trial-info">
+                    <span>Trial <span id="trial-number">1</span></span>
+                    <span class="condition-badge" id="condition-badge">Condition A</span>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div class="image-section">
+                    <div class="image-container">
+                        <img id="study-image" src="" alt="Study image">
+                    </div>
+                    <div id="model-output" class="model-output">
+                        <!-- Model output will be inserted here based on condition -->
+                    </div>
+                </div>
+
+                <div class="response-section">
+                    <h3>Your Response</h3>
+                    
+                    <div class="question">
+                        <label>Do you accept this prediction?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="accept" value="true"> Yes</label>
+                            <label><input type="radio" name="accept" value="false"> No</label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <label>Trust Rating (1 = Not at all, 5 = Completely)</label>
+                        <div class="rating-group">
+                            <label><input type="radio" name="trust" value="1"> 1</label>
+                            <label><input type="radio" name="trust" value="2"> 2</label>
+                            <label><input type="radio" name="trust" value="3"> 3</label>
+                            <label><input type="radio" name="trust" value="4"> 4</label>
+                            <label><input type="radio" name="trust" value="5"> 5</label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <label>What do you think is the correct class? (Optional)</label>
+                        <select id="user-label">
+                            <option value="">Unsure</option>
+                            <!-- Options will be populated dynamically -->
+                        </select>
+                    </div>
+
+                    <div class="question">
+                        <label>Comment (Optional)</label>
+                        <textarea id="comment" rows="3" placeholder="Any additional thoughts..."></textarea>
+                    </div>
+
+                    <button id="submit-btn" class="btn btn-primary" disabled>Submit Response</button>
+                </div>
+            </div>
+
+            <!-- Study Assistant Widget -->
+            <div class="assistant-widget">
+                <div class="assistant-header">
+                    <h4>Study Assistant</h4>
+                    <button id="toggle-assistant" class="btn-icon">−</button>
+                </div>
+                <div id="assistant-content" class="assistant-content">
+                    <div id="assistant-messages" class="messages"></div>
+                    <div class="assistant-input">
+                        <input type="text" id="assistant-input" placeholder="Ask a question about the study...">
+                        <button id="send-assistant" class="btn btn-small">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="complete-screen" class="screen">
+            <div class="welcome">
+                <h2>Thank You!</h2>
+                <p>You have completed the study. Your responses have been recorded.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
